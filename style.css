@@ -76,31 +76,27 @@ fieldset button[disabled] {
   opacity: 0.3;
 }
 
-:root {
-  --filename: 'Please select a file';
-}
-
 #fileSelect {
-  visibility: collapse;
-  user-select: none;
-  pointer-events: none;
+  width: 100%;
+  max-width: 100%;
+  cursor: pointer;
 }
 
-#fileSelect::before {
-  content: var(--filename);
-  user-select: auto ;
-  pointer-events: initial;
+#fileSelect::file-selector-button {
   border: 1px solid #999;
   border-radius: 3px;
-  padding: 5px 8px;
+  padding: 5px 10px;
+  margin-right: 0.75em;
   outline: none;
-  white-space: nowrap;
   cursor: pointer;
-  text-shadow: 1px 1px #fff;
-  font-weight: 700;  
-  visibility: initial;
-  width: 100%;
-  display: inline-block;
+  font-weight: 700;
+  background-color: #f5f5f5;
+}
+
+.selected-file {
+  display: block;
+  font-size: 0.9em;
+  color: #555;
 }
 
 section {

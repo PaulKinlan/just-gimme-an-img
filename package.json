@@ -4,22 +4,22 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "serve": "vite preview"
+    "serve": "vite preview",
+    "test": "node --test tests/*.test.js"
   },
   "devDependencies": {
-    "vercel": "^22.0.1",
-    "vite": "^2.1.5",
-    "vite-plugin-pwa": "^0.7.3"
+    "jsdom": "^26.1.0",
+    "vite": "^6.4.5",
+    "vite-plugin-pwa": "^1.0.0"
   },
   "dependencies": {
-    "@web/rollup-plugin-import-meta-assets": "^1.0.6",
     "file-drop-element": "^1.0.1",
-    "prismjs": "^1.23.0",
-    "web-vitals": "^1.1.2"
+    "prismjs": "^1.30.0",
+    "web-vitals": "^5.0.3"
   },
   "license": "Apache-2.0",
   "description": "Website to optimize images",
-  "//type": "module",
+  "type": "module",
   "repository": {
     "type": "git",
     "url": "https://github.com/PaulKinlan/just-gimme-an-img.git"

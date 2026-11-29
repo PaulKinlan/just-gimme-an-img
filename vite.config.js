@@ -4,12 +4,15 @@ export default {
   build: {
     target: 'es2020',
     minify: 'esbuild',
-    soucemap: false
+    sourcemap: false
   },
   plugins: [
     VitePWA({
       base: '/',
       mode: 'development',
+      workbox: {
+        maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
+      },
     })
   ]
 }
