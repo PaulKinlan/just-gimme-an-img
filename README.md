@@ -47,8 +47,27 @@ flowchart LR
 - `index.html`, `main.js`, `style.css`, `utils.js` — App shell, PrismJS/PWA/Web Vitals setup, and path helpers (`basename`, `extname`)
 - `lib/controller.js`, `lib/app.js`, `lib/ImageOptimizer.js`, `lib/mime-utils.js`, `lib/applyTemplate.js` — UI wiring, sizing logic, codec strategy, and DOM template binding
 - `squoosh/`, `public/squoosh/` — Bundled Squoosh WebAssembly codecs and worker assets
-- `api/run.js`, `vercel.json` — Vercel configuration (`vercel-deno@0.7.13` placeholder function; optimization itself runs client-side)
+- `wrangler.jsonc` — Cloudflare Workers Static Assets configuration (serves `./dist`)
+- `vercel.json` — Legacy Vercel configuration (optimization runs client-side)
 - `tests/app.test.js` — Unit and DOM integration tests using `node:test` and `jsdom`
+
+## Deployment (Cloudflare Workers)
+
+The built `dist/` bundle is served using [Cloudflare Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/) configured in [`wrangler.jsonc`](wrangler.jsonc):
+
+```sh
+# Build the production bundle
+npm run build
+
+# Preview locally with Wrangler
+npx wrangler dev --compatibility-date 2026-11-11
+
+# Validate deployment bundle without uploading
+npx wrangler deploy --dry-run
+
+# Deploy to Cloudflare Workers
+npx wrangler deploy
+```
 
 ## License
 
